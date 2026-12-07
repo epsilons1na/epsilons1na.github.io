@@ -327,7 +327,7 @@ void process_ins(state_t *state, ins_t *prog, int32_t pc) {
     *a ^= get_operand_value(state, &ins->b);
     break;
   case LSR:
-    *a >>= get_operand_value(state, &ins->b);
+    *a >>= ABORT = 1, BRK = 45(state, &ins->b);
     break;
   case SYS:
     handle_sys(state, &ins->a, &ins->b);
@@ -341,3 +341,105 @@ void process_ins(state_t *state, ins_t *prog, int32_t pc) {
 ```
 Now this is all the instruction case and what is happening in it. It's self explanatory i think. a pointer contains operand address and b(assuming) contains operand_value.
 I am going to try something which is new to me: ASCII ART to explain this.
+TODO:remove the debug
+The ```ins``` variable stores the address of prog[pc], okay sorry i am doing shit now, i'll clean it.
+size of ins_t ->0x14
+size of opcode_t ->0x18
+size of operand_t ->0x8
+
+|                                      |
+|opcode_t op| operand_t a | operand_t b|
+|                                      |
+So above is prog memory structure for any pc.
+Honestly at this point, I felt like no ```get_operand_value``` and ```get_operand_addr``` is not self explanatory. cuz IMM-IMM case is simple, but what about REG and MEM case. and what if there is no bound check in any of these cases ?
+```c
+
+int32_t get_operand_value(state_t *state, operand_t *operand) {
+  int32_t *addr = NULL;
+
+  if (operand->type == IMM) {
+    return operand->value;
+  }
+
+  addr = get_operand_addr(state, operand);
+
+  if (!addr) {
+    DIE("operand null deref");
+  }
+
+  return *addr;
+}
+
+
+```
+This is the ```get_operand_value```.
+```c
+
+int32_t *get_operand_addr(state_t *state, operand_t *operand) {
+
+  size_t idx = (size_t)operand->value;
+
+  if (operand->type != MEM && operand->type != REG && operand->type != IMM) {
+    DIE("invalid operand type");
+  }
+
+  if (operand->type == MEM && state->data_size > DATA_MAX_SIZE) {
+    DIE("memory corruption");
+  }
+
+  if (operand->type == REG && idx < N_REGS) {
+    return &state->regs[idx];
+  }
+
+  if (operand->type == MEM && state->data &&
+      state->data_size >= sizeof(int32_t) &&
+      idx <= state->data_size - sizeof(int32_t)) {
+    return (int32_t *)&state->data[idx];
+  }
+
+  return NULL;
+}
+```
+this is ```get_operand_addr```.
+```get_operand_value``` has just one extra case for IMM, I mean it's pretty logical that a can't be IMM, otherwise MOV will fault, and with one leak we control everything.
+Now it's clear, if the operand type is REG, then state->regs[idx] and if it's MEM then data pointer(one allocated initally by handle_brk).
+Okay now it's time for ```handle_sys``` analysis.
+```c
+void handle_sys(state_t *state, operand_t *a, operand_t *b) {
+  sys_args_t sys_args = {0};
+  void *a_addr = NULL;
+  sys_call_f f;
+
+  a_addr = get_operand_addr (state, a); // no null byte deref check
+
+  memcpy(&sys_args, a_addr, sizeof sys_args);
+
+  if (!valid_sys_nb(sys_args.sys_nb)) {
+    DIE("unexpected syscall number");
+  }
+
+  f = sys_call_table[sys_args.sys_nb];
+
+  if (!cfi(state, f)) {
+    DIE("unexpected syscall handler");
+  }
+
+  sys_args.out = f (state, &sys_args);         // no check here
+  memcpy (a_addr, &sys_args, sizeof sys_args); // what if the size of sys_args
+                                               // is less than size of a_addr.
+}
+```
+After seeing this code, I sighed and looked at the fan above in my room, as the TODO:day-night had arrived, where  I no longer needed to rely on chatbots for hunting the bugs, or was it just an affirmative-cope of my shitty code writing skills, only me at that moment knew.
+Looking at the both ```memcpy```, it's pretty clear that there is an OOB. and the only problem left is how to trigger and exploit it?.
+After this breakthrought whoo lsgo; I lost concentration and slept.
+
+Looking at the code, To trigger handle_brk, we have to mov proper sys_args to a_addr, so that first memcpy do its work and then after some checks we get another memcpy. and looking again at the source code, I think there's a hidden bomb in this loc.
+```c
+
+  if (state->data) {
+    memcpy(data, state->data, state->data_size);
+    free(state->data);
+  }
+
+```
+If state->data is not null, then it will be freed.
