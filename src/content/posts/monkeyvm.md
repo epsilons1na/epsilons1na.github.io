@@ -1,5 +1,5 @@
 ---
-title: "[Lake-CTF 2026]-Pwn/MonkeyVM[TODO:POLISHTHEEXPLOIT]"
+title: "[Lake-CTF 2026]-Pwn/MonkeyVM"
 published: 2026-12-03
 description: "Not now baby, I need to predict the future..."
 tags: ["stack","VM"]
@@ -441,7 +441,6 @@ def invalid(a_type,a_value,b_type,b_value):
 ```gef``` helped me in seeing all the memory structure for ```structs(ptype/o)``` command, and after that I made all this helper script.
 
 So we need to know what primtive we have before we can go exploiting.
-TODO:handle_sys_pic1
 ![TLS](../../assets/images/pic1.png "tls")
 
 
@@ -513,7 +512,6 @@ int handle_brk(state_t *state, sys_args_t *sys_args) {
 
 ```
 This function is beauty on its own, the way it is written, my heart-under-blade.
-TODO:pic2
 ![TLS](../../assets/images/pic2.png "tls")
 
 I'll explain it loosely. So whenever there is a ````data``` chunk ```malloced``` of ```data_size```, this ```data``` pointer in ```struct state``` is updated but see when this is updated in handle_brk, at the last. And data_size is updated too.
@@ -570,11 +568,9 @@ payload+=brk(REG,0x1,REG,0x4)
 
 
 ```
-TODO:pic3
 ![TLS](../../assets/images/pic3.png "tls")
 
 so First I setup some chunk.
-TODO:pic4
 ![TLS](../../assets/images/pic4.png "tls")
 
 The ```0x411 size``` chunk is ```state``` struct.
@@ -605,7 +601,6 @@ payload+=brk(MEM,0x8,REG,0x4)
 ```
 Now the size 0x201 will be overwritten by size 0x240. But the free list still sees the size as 0x200.
 SO to get this 0x240 chunk into free list, we malloc 0x200 chunk and then malloc another chunk, so that it will be freed and will go into 0x240 sized free list.
-TODO:pic5
 ![TLS](../../assets/images/pic5.png "tls")
 
 
@@ -644,7 +639,6 @@ payload+=brk(REG,0x1,REG,0x4)
 
 ```
 
-TODO:pic6
 ![TLS](../../assets/images/pic6.png "tls")
 
 So after reducing the (allocated)size to ```0x220```, we malloced the below the ```fake_size``` chunk and then when we increase the size again the fake size chunk which was in fake size free list, gets allocated, but guess what that chunk is not the real-sized so we get some overlapping chunks.
@@ -709,10 +703,12 @@ payload+=brk(REG,0x1,REG,0x4)
 # }
 # gef>
 ```
-TODO:pic7
-![TLS](../../assets/images/pic7.png "tls")
 
-As you can see in previous image, The 0x230 sized chunk did not have any fd pointer, so we really did not control any allocations, but then I allocated some chunk and repeated the process so that we get the 0x240 sized chunk with fd of 0x230 sized chunk in control.
+
+As you can see in previous image, The 0x230 sized chunk did not have any fd pointer, so we really did not control any allocations, but then I allocated some chunk and repeated the process so that we get the 0x240 sized chunk with fd of 0x230 sized chunk in control. And after that we get 0x230 sized chunk free with on the top of free list so we get one heap chunk allocation under our control.
+
+
+![TLS](../../assets/images/pic7.png "tls")
 
 ```python
 
@@ -793,7 +789,6 @@ payload+=mov(MEM,0x224,IMM,0x20000)
 payload+=mov(REG,0x2f,MEM,0x11b0)
 payload+=mov(REG,0x76,IMM,0x231)
 ```
-TODO:pic8
 
 ![TLS](../../assets/images/pic8.png "tls")
 
@@ -801,6 +796,11 @@ so we have increased the data_size, and leaked the libc(elf).
 After this we need to get stack and vdso, but both are above struct, and we need to control the data pointer, but we can't directly allocate above state and then change the data pointer. The real problem comes here, ```free```. If we change the pointer of ```state->data``` to some pointer which points to vdso, we can get the ```leak```, but then we need to control the state->data again for rop chain. So we need one arb read and one arb write.
 
 Now here comes beautiful ```handle_brk``` code, if the state->data is nulled, it will not free, and when it is nulled? After ```malloc & memset```. So after changing pointer to arb-read, we have to malloc the ```state``` struct so that we can avoid free shit. As the update code for data and data_size is at last, no matter what shitfuckery we do using malloc and free, data and data_size can be predicted very easily.
+
+So My plan was to allocate above the state by controlling fd pointer of 0x240 chunk below the 0x21 (and state chunk).
+![TLS](../../assets/images/pic12.png "tls")
+![TLS](../../assets/images/pic13.png "tls")
+
 
 ```python
 
@@ -882,11 +882,9 @@ payload+= mov(REG,0x31,MEM,0x0)#vdso
 payload+=mov(REG,0x32,MEM,0x70)#stack
 ```
 
-TODO:pic 9
 ![TLS](../../assets/images/pic9.png "tls")
 
 This is the memory mapping of state, to get the 0x70 chunk of state(fake size one), we have to jump back and forth, and for that I used the chunk which was used for corrupting data_size for libc leak, as I can control the UAF using register.
-TODO:pic 10
 
 ![TLS](../../assets/images/pic10.png "tls")
 
@@ -896,7 +894,6 @@ Now after that I got stuck where to write rop chain, like parent process exit ad
 As there is no syscall allowed, we need to use ```int 0x80``` from vdso, so that we can get shell.
 
 Now I increased the instruction  count to 0x100,so that ```process_prog``` can return and we get shell yay:)
-TODO:pic11
 ![TLS](../../assets/images/pic11.png "tls")
 
 
