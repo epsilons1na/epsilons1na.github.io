@@ -1,21 +1,22 @@
 ---
-title: "[Lake-CTF 2026]-Pwn/MonkeyVM[ONLYPICTURELEFT]"
+title: "[Lake-CTF 2026]-Pwn/MonkeyVM[TODO:POLISHTHEEXPLOIT]"
 published: 2026-12-03
-description: " "
+description: "Not now baby, I need to predict the future..."
 tags: ["stack","VM"]
 category: Interpreter
 ---
 
 ### Overview
-<!-- NOTE:This writeup is incomplete TLDR: i was busy authoring challenges for x3ctf and after that comic-con so It'd be really helpful if you extend deadline, so that I can complete this please consider this a humble request. -->
+~~NOTE:This writeup is incomplete TLDR: i was busy authoring challenges for x3ctf and after that comic-con so It'd be really helpful if you extend deadline, so that I can complete, this please consider this a humble request.~~
 
 
-Around last week of Novemeber, the semester just finished, along with that me too, but then again I am an EE major, so Idek how to feel at this moment. I took a little break, and then started working on CSAW_ESC challenges, and then travelled to IITKanpur for presentation. Overall it was decent experience, my college's team grabbed 2 out of 3 podiums, and my team's(yuridaisuki) effort's got recognized and we got same prizepool as 3rd place. But it was very tiring, all of this, travelling in this cold weather.
-Now after that I opened twitter for daily consumption of propoganda and ready to harass retarded-politicians and their goons, of my country (ofcourse from alt account), I saw some tweets.
 
-First guy tweeted "We are very thrilled to get thrilled in LAKE CTF". Okay, maybe they qualified and went onsite for finals. Second guy below, a chad from habibi-land tweeted, "I never had this much thrill in solving ctf challenges, I was using pen-paper whole time" Okay Okay maybe they qualified too. Then third guy below, quoted the first guy and squirted his thrill all over my tl, and commented "I like this format". Hmmm...
+Around last week of Novemeber, the semester just finished, along with that me too, but then again I am an EE major, so Idek how to feel at this moment. I took a little break, and then started working on CSAW_ESC challenges, and then travelled to IITKanpur for presentation. Overall it was decent experience, my college's team grabbed 2 out of 3 podiums, and my team's(```yuridaisuki```) effort's got recognized and we got same prizepool as 3rd place. But it was very tiring, all of this, travelling in this cold weather.
+Now after that I opened twitter for daily consumption of propaganda and ready to harass retarded-politicians and their goons, of my country (ofcourse from alt account), I saw some tweets.
 
-What is this format that chronically online person like me don't know? I can't be this busy in my studies or some goyim's competition. And Ofcourse my interest in ctf which got awakened for milliseconds, went away with me remembering that I have to author one more pwn challenge for x3ctf.
+First guy tweeted "We are very thrilled to get thrilled in LAKE CTF". Okay, maybe they qualified and went onsite for finals. Second guy below, a chad from habibi-land tweeted, "I never had this much thrill in solving ctf challenges, I was using pen-paper whole time" Okay Okay maybe they qualified too. Then third guy below, quoted the first guy and squirted his thrill all over my TL, and commented "I like this ```format```". Hmmm...
+
+What is this format that chronically online person like me don't know? I can't be this busy in my studies or some goyim's competition. And Ofcourse my interest in ctf which got awakened for milliseconds, went away with me remembering that I have to author one more pwn challenge for ```x3ctf```.
 
 One more day passed, Then again on twitter I saw the tweet from EPFL saying there is a open writeup competition for LakeCTF 2026, and what is the prize? ```A PAIR OF CAT EARS!!!!!!!```
 And here I am writing this blog(ofcourse after cooking for x3ctf meow).
@@ -93,7 +94,7 @@ int main(int argc, char **argv) {
 }
 
 ```
-This is the main function of the source code, pretty self-explanatory ? nope.
+This is the main function of the source code, pretty self-explanatory ?
 So first of all it does some religious buffering and then some debugging with printf, and ```mmap``` a chunk with the flag ```MAP_SHARED``` and ```MAP_ANONYMOUS```.
 ```md
 
@@ -243,40 +244,8 @@ int handle_brk(state_t *state, sys_args_t *sys_args) {
   size_t tmp_data_size = data_size;
   char *data = NULL;
 
-  if (data_size > DATA_MAX_SIZE) {
-    amount -= (data_size - DATA_MAX_SIZE);
-    data_size = DATA_MAX_SIZE;
-  }
+//skipped
 
-  if (data_size < DATA_MIN_SIZE) {
-    state->data = NULL;
-    state->data_size = 0;
-    return 0;
-  }
-
-  if (data_size <= state->data_size) {
-    state->data_size = data_size;
-    return amount; // weird behaviour cuz why its returning negative value
-  }
-
-  data = malloc(data_size);
-  memset (data, 0, data_size); // allocate buffer and null them but 8 bytes
-                               // uninitialized data hopebait
-
-  if (!data) {
-    DIE("malloc failed");
-    return 0;
-  }
-
-  if (state->data) {
-    memcpy(data, state->data, state->data_size);
-    free(state->data);
-  }
-
-  state->data = data;
-  state->data_size = data_size;
-  return amount;
-}
 ```
 Okay so it does something and allocate a ```data_size``` chunk, after checking the boundaries. I still don't know why ```tmp_data_size``` is used here. Now if there is already a ```state->data``` it frees that pointer. In this case, ```state->data``` is null. so after this it updates the allocated_chunk pointer to ```state->data``` and also ```data_size```.
 If the state->data is not null, then it copies the value at state->data into new allocated_chunk and frees the state->data.
@@ -368,11 +337,11 @@ void handle_sys(state_t *state, operand_t *a, operand_t *b) {
                                                // is less than size of a_addr.
 }
 ```
-After seeing this code, I sighed and looked at the fan above in my room, as the night had arrived, where  I no longer needed to rely on chatbots for hunting the bugs, or was it just an affirmative-cope of my shitty code writing skills, only me at that moment knew.
+After seeing this code, I sighed and looked at the fan above in my room, as the ~~day~~night had arrived, where  I no longer needed to rely on chatbots for hunting the bugs, or was it just an affirmative-cope of my shitty code writing skills, only me at that moment knew.
 Looking at the both ```memcpy```, it's pretty clear that there is an OOB. and the only problem left is how to trigger and exploit it?.
-After this breakthrought whoo lsgo; I lost concentration and slept.
-
-Looking at the code, To trigger handle_brk, we have to mov proper sys_args to a_addr, so that first memcpy do its work and then after some checks we get another memcpy.
+After this breakthrought whoo lsgo;
+I looked at my hb beside me, My greenish-brown eyes lay hold on his brownish-black eyes, and then we hoo-- no nonothing like this happend. This is not SMUT.
+I lost concentration and slept.
 
 now the second interesting syscall is ```handle_abort```, so it should abort right ?
 So idt it can be used for exploitation purpose.
@@ -469,10 +438,12 @@ def invalid(a_type,a_value,b_type,b_value):
 
 
 ```
-gef helped me in seeing all the memory structure for structs(ptype/o) command, and after that I made all this helper script.
+```gef``` helped me in seeing all the memory structure for ```structs(ptype/o)``` command, and after that I made all this helper script.
 
 So we need to know what primtive we have before we can go exploiting.
 TODO:handle_sys_pic1
+![TLS](../../assets/images/pic1.png "tls")
+
 
 ```c
 
@@ -543,6 +514,8 @@ int handle_brk(state_t *state, sys_args_t *sys_args) {
 ```
 This function is beauty on its own, the way it is written, my heart-under-blade.
 TODO:pic2
+![TLS](../../assets/images/pic2.png "tls")
+
 I'll explain it loosely. So whenever there is a ````data``` chunk ```malloced``` of ```data_size```, this ```data``` pointer in ```struct state``` is updated but see when this is updated in handle_brk, at the last. And data_size is updated too.
 
 Before that ```memset``` zeroes the ```data``` and memcpy copies old data to new data chunk. After that old pointer is freed, only if there is no NULL.
@@ -598,8 +571,11 @@ payload+=brk(REG,0x1,REG,0x4)
 
 ```
 TODO:pic3
+![TLS](../../assets/images/pic3.png "tls")
+
 so First I setup some chunk.
 TODO:pic4
+![TLS](../../assets/images/pic4.png "tls")
 
 The ```0x411 size``` chunk is ```state``` struct.
 My plan is to corrupt the size of chunk below 0x21 size, to fake_size.
@@ -630,6 +606,7 @@ payload+=brk(MEM,0x8,REG,0x4)
 Now the size 0x201 will be overwritten by size 0x240. But the free list still sees the size as 0x200.
 SO to get this 0x240 chunk into free list, we malloc 0x200 chunk and then malloc another chunk, so that it will be freed and will go into 0x240 sized free list.
 TODO:pic5
+![TLS](../../assets/images/pic5.png "tls")
 
 
 ```python
@@ -668,6 +645,8 @@ payload+=brk(REG,0x1,REG,0x4)
 ```
 
 TODO:pic6
+![TLS](../../assets/images/pic6.png "tls")
+
 So after reducing the (allocated)size to ```0x220```, we malloced the below the ```fake_size``` chunk and then when we increase the size again the fake size chunk which was in fake size free list, gets allocated, but guess what that chunk is not the real-sized so we get some overlapping chunks.
 And as previous chunk is freed, and which is in the allocated chunk we get the heap leak pretty easily.
 
@@ -731,6 +710,8 @@ payload+=brk(REG,0x1,REG,0x4)
 # gef>
 ```
 TODO:pic7
+![TLS](../../assets/images/pic7.png "tls")
+
 As you can see in previous image, The 0x230 sized chunk did not have any fd pointer, so we really did not control any allocations, but then I allocated some chunk and repeated the process so that we get the 0x240 sized chunk with fd of 0x230 sized chunk in control.
 
 ```python
@@ -813,6 +794,8 @@ payload+=mov(REG,0x2f,MEM,0x11b0)
 payload+=mov(REG,0x76,IMM,0x231)
 ```
 TODO:pic8
+
+![TLS](../../assets/images/pic8.png "tls")
 
 so we have increased the data_size, and leaked the libc(elf).
 After this we need to get stack and vdso, but both are above struct, and we need to control the data pointer, but we can't directly allocate above state and then change the data pointer. The real problem comes here, ```free```. If we change the pointer of ```state->data``` to some pointer which points to vdso, we can get the ```leak```, but then we need to control the state->data again for rop chain. So we need one arb read and one arb write.
@@ -900,13 +883,27 @@ payload+=mov(REG,0x32,MEM,0x70)#stack
 ```
 
 TODO:pic 9
+![TLS](../../assets/images/pic9.png "tls")
+
 This is the memory mapping of state, to get the 0x70 chunk of state(fake size one), we have to jump back and forth, and for that I used the chunk which was used for corrupting data_size for libc leak, as I can control the UAF using register.
 TODO:pic 10
 
-After this we got all the leak, now as we already had the ```state``` in 0x70 free list, we change the size to 0x70 and allocate that chunk. After memset, free will not be triggered, and state->data will point to itself. We can use that to arbitary write on stack. As there is no syscall allowed, we need to use ```int 0x80``` from vdso, so that we can get shell.
+![TLS](../../assets/images/pic10.png "tls")
+
+After this we got all the leak, now as we already had the ```state``` in 0x70 free list, we change the size to 0x70 and allocate that chunk. After memset, free will not be triggered, and state->data will point to itself. We can use that to arbitary write on stack.
+Now after that I got stuck where to write rop chain, like parent process exit address, or somewhere else. I tried first one, but somehow in gdb of both process ```stack``` were mapped at different ```virtual``` address. IDK why?,(TODOFORME: find why).
+
+As there is no syscall allowed, we need to use ```int 0x80``` from vdso, so that we can get shell.
+
 Now I increased the instruction  count to 0x100,so that ```process_prog``` can return and we get shell yay:)
+TODO:pic11
+![TLS](../../assets/images/pic11.png "tls")
+
 
 The attachment and script: [here]()
 
 ### Aftermath
 Honestly It was pretty cool challenge, I am pretty tired from getting ragebaited by this challenge, So I can't explain properly but my solve scripts has all the comments you need.
+
+### References
+I'll update this later. I have some work. sorry
