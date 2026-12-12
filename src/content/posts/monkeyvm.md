@@ -897,7 +897,8 @@ Now I increased the instruction  count to 0x100,so that ```process_prog``` can r
 ![TLS](../../assets/images/pic11.png "tls")
 
 
-The attachment and script: [here]()
+The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/main/LAKE-CTF/MonkeyVM/monkeyvm/exploit.py)
+
 
 ### Aftermath
 Honestly It was pretty cool challenge, I am pretty tired from getting ragebaited by this challenge, So I can't explain properly but my solve scripts has all the comments you need.
