@@ -901,7 +901,7 @@ The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/ma
 
 
 ### Update
-I just found out that stack leak is not stable. Well that's pretty easy to fix, either brute 12 bits or change the fake size to some big value so that vdso and stack leak can be taken under once, otherwise it will be clusterfuck once again. Once again, I ain't doing shit now, fuxk the challenge.
+I just found out that stack leak is not stable. Well that's pretty easy to fix, either brute 12 bits or change the fake size(0x70) to some big value so that vdso and stack leak can be taken under once, otherwise it will be clusterfuck once again. Even better option is to check other pointers too where vdso and stack are close. Once again, I ain't doing shit now, fuxk the challenge.
 Now to torture myself, I'll try to exploit this with libc2.35.
 
 
