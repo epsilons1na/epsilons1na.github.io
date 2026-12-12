@@ -900,8 +900,15 @@ Now I increased the instruction  count to 0x100,so that ```process_prog``` can r
 The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/main/LAKE-CTF/MonkeyVM/monkeyvm/exploit.py)
 
 
+### Update
+I just found out that stack leak is not stable. Well that's pretty easy to fix, either brute 12 bits or change the fake size to some big value so that vdso and stack leak can be taken under once, otherwise it will be clusterfuck once again. Once again, I ain't doing shit now, fuxk the challenge.
+Now to torture myself, I'll try to exploit this with libc2.35.
+
+
 ### Aftermath
 Honestly It was pretty cool challenge, I am pretty tired from getting ragebaited by this challenge, So I can't explain properly but my solve scripts has all the comments you need.
+
+
 
 ### References
 I'll update this later. I have some work. sorry
