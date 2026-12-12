@@ -18,6 +18,5 @@ Projects:\
         ICC-CTF      2026\
         x3-CTF       2026\
         Backdoor-CTF 2026\
-
         CSAW ESC 2026 QUALS\
         IITK HARDWARE CHALLENGE QUALS 2026
