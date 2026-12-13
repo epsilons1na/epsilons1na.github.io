@@ -514,7 +514,7 @@ int handle_brk(state_t *state, sys_args_t *sys_args) {
 This function is beauty on its own, the way it is written, my heart-under-blade.
 ![TLS](../../assets/images/pic2.png "tls")
 
-I'll explain it loosely. So whenever there is a ````data``` chunk ```malloced``` of ```data_size```, this ```data``` pointer in ```struct state``` is updated but see when this is updated in handle_brk, at the last. And data_size is updated too.
+I'll explain it loosely. So whenever there is a ```data``` chunk ```malloced``` of ```data_size```, this ```data``` pointer in ```struct state``` is updated but see when this is updated in handle_brk, at the last. And data_size is updated too.
 
 Before that ```memset``` zeroes the ```data``` and memcpy copies old data to new data chunk. After that old pointer is freed, only if there is no NULL.
 And ofcourse we control the data_size, But the idx is not so loosely bound, so don't get BIG OOB.
