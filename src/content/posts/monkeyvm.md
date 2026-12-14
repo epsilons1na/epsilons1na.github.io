@@ -906,14 +906,16 @@ The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/ma
 
 Now to torture myself, I'll try to exploit this with libc2.35(bruteforce is always there for me, even though server is not).
 ### Update the update
-~~Bro there is ```LSR``` instruction. Sources tell me stack leak is stable please god. it's real this time.~~
+Bro there is ```LSR``` instruction. Sources tell me stack leak is stable please god. it's real this time.
 
 ### Update the updated update
 2 days later:
 
 Nah it's working fine. I hallucinated.
 But it's not working on localhost server. ugh what a pain, must be the stack leak. Now I need to setup the gdb in docker to push it ugh what a pain
+TODO for future me: make it work in docker. maybe we can print using handle abort to know which leaks are not base leaks(0x000 in the end), or but what if there's some diff offset for gadgets? Then I'd have to setup the docker, but for that i need to remove jail idk infra. Hmmmmmmmmm....
 
+![TLS](../../assets/images/asrlenabled.png "tls")
 
 
 ### Aftermath
