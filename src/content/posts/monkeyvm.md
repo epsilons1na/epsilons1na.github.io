@@ -909,6 +909,7 @@ Now to torture myself, I'll try to exploit this with libc2.35(bruteforce is alwa
 ~~Bro there is ```LSR``` instruction. Sources tell me stack leak is stable please god. it's real this time.~~
 
 ### Update the updated update
+2 days later:
 
 Nah it's working fine. I hallucinated.
 But it's not working on localhost server. ugh what a pain, must be the stack leak. Now I need to setup the gdb in docker to push it ugh what a pain
