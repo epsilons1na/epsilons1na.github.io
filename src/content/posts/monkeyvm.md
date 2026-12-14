@@ -917,6 +917,7 @@ TODO for future me: make it work in docker. maybe we can print using handle abor
 
 ![TLS](../../assets/images/asrlenabled.png "tls")
 
+![video](../../assets/images/video.webm "video")
 
 ### Aftermath
 Honestly It was pretty cool challenge, I am pretty tired from getting ragebaited by this challenge, So I can't explain properly but my solve scripts has all the comments you need.
