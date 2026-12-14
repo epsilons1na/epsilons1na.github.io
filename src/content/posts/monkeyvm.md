@@ -901,11 +901,18 @@ The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/ma
 
 
 ### Update
-I just found out that stack leak is not stable. Well that's pretty easy to fix, either brute 12 bits or change the fake size(0x70) to some big value so that vdso and stack leak can be taken under once, otherwise it will be clusterfuck once again. Even better option is to check other pointers too where vdso and stack are close. Once again, I ain't doing shit now, fuxk the challenge.
+~~I just found out that stack leak is not stable. Well that's pretty easy to fix, either brute 12 bits or change the fake size(0x70) to some big value so that vdso and stack leak can be taken under once, otherwise it will be clusterfuck once again. Even better option is to check other pointers too where vdso and stack are close. Once again, I ain't doing shit now, fuxk the challenge.~~
+
 
 Now to torture myself, I'll try to exploit this with libc2.35(bruteforce is always there for me, even though server is not).
 ### Update the update
-Bro there is ```LSR``` instruction. Sources tell me stack leak is stable please god. it's real this time.
+~~Bro there is ```LSR``` instruction. Sources tell me stack leak is stable please god. it's real this time.~~
+
+### Update the updated update
+
+Nah it's working fine. I hallucinated.
+But it's not working on localhost server. ugh what a pain, must be the stack leak. Now I need to setup the gdb in docker to push it ugh what a pain
+
 
 
 ### Aftermath
