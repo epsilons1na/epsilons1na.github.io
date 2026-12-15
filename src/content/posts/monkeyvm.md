@@ -341,22 +341,22 @@ void handle_sys(state_t *state, operand_t *a, operand_t *b) {
 After seeing this code, I sighed and looked at the fan above in my room, as the ~~day~~night had arrived, where  I no longer needed to rely on chatbots for hunting the bugs, or was it just an affirmative-cope of my shitty code writing skills, only me at that moment knew.
 Looking at the both ```memcpy```, it's pretty clear that there is an OOB. and the only problem left is how to trigger and exploit it?.
 After this breakthrought whoo lsgo;
-I looked at my hb beside me, My greenish-brown eyes lay hold on his brownish-black eyes, and then we hoo-- no nonothing like this happend. This is not SMUT.
-I lost concentration and slept.
+I looked at my hb beside me, my greenish-brown eyes lay hold on his brownish-black eyes, and then we hoo-- no nonothing like this happend. This is not SMUT.
+i lost concentration and slept.
 
 now the second interesting syscall is ```handle_abort```, so it should abort right ?
 So idt it can be used for exploitation purpose.
 
 ### Exploitation
 
-FUTURE: Oooof, what a challenge, I must say, either I have skill issue or this challenge is just straight-up hard. Took me 2 days to exploit and I was on the verge of crying ngl!
+FUTURE: Oooof, what a challenge, must say, either I have skill issue or this challenge is just straight-up hard, was on the verge of crying!
 
-I took too long to exploit, and almost felt-like kwisatchz-haderach seeing all the most probable feature and only one path leads to RCE lmao.
-As this program is of 400 loc, I mean I can't say I was able to digest this fully. But for exploiting this long program, we only need to know where is ```malloc``` and ```free```, but this challenge is kinda good so we need to know where is ```memset``` and ```memcpy```.
+Took too long to exploit, and almost felt-like kwisatchz-haderach seeing all the most probable future and only one path leads to RCE lmao.
+As this program is of 400 loc, I mean I can't say that I was able to digest this fully. But for exploiting this long program, we only need to know where is ```malloc``` and ```free```, but this challenge is kinda good so we need to know where is ```memset``` and ```memcpy```.
 
 As ASLR is enabled, so we need leak. Now we need ```vdso```,```elf```,```stack``` and ```heap``` leak.
-And for debugging, I made this helper script, and connected gdb with child process.
-NOTE: libc is pretty old, so I gotta bang my head so that it can work. Initially, I wanted to raw dog memory in my head, but I failed miserably.
+And for debugging, made this helper script, and connected gdb with child process.
+NOTE: libc is pretty old, so I gotta bang my head so that it can work. Initially, I wanted to raw dog memory in my head, but failed miserably. Just to negate confusion, meaning libc leak =elf leak.
 
 
 ```python
