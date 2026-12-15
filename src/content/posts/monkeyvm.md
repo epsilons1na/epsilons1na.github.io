@@ -11,7 +11,8 @@ category: Interpreter
 
 
 
-Around last week of Novemeber, the semester just finished, along with that me too, but then again I am an EE major, so Idek how to feel at this moment. I took a little break, and then started working on CSAW_ESC challenges, and then travelled to IITKanpur for presentation. Overall it was decent experience, my college's team grabbed 2 out of 3 podiums, and my team's(```yuridaisuki```) effort's got recognized and we got same prizepool as 3rd place. But it was very tiring, all of this, travelling in this cold weather.
+Around last week of Novemeber, the semester just finished, along with that me too, but then again I am an EE major, so Idek how to feel at this moment. I took a little break, and then started working on CSAW_ESC challenges, and then travelled to IITKanpur for presentation. Overall it was decent experience, my college's team grabbed 2 out of 3 podiums, and my team's(```yuridaisuki```) efforts got recognized and we got same prizepool as 3rd place. But it was very tiring, all of this, travelling in this cold weather.
+
 Now after that I opened twitter for daily consumption of propaganda and ready to harass retarded-politicians and their goons, of my country (ofcourse from alt account), I saw some tweets.
 
 First guy tweeted "We are very thrilled to get thrilled in LAKE CTF". Okay, maybe they qualified and went onsite for finals. Second guy below, a chad from habibi-land tweeted, "I never had this much thrill in solving ctf challenges, I was using pen-paper whole time" Okay Okay maybe they qualified too. Then third guy below, quoted the first guy and squirted his thrill all over my TL, and commented "I like this ```format```". Hmmm...
@@ -796,6 +797,8 @@ so we have increased the data_size, and leaked the libc(elf).
 After this we need to get stack and vdso, but both are above struct, and we need to control the data pointer, but we can't directly allocate above state and then change the data pointer. The real problem comes here, ```free```. If we change the pointer of ```state->data``` to some pointer which points to vdso, we can get the ```leak```, but then we need to control the state->data again for rop chain. So we need one arb read and one arb write.
 
 Now here comes beautiful ```handle_brk``` code, if the state->data is nulled, it will not free, and when it is nulled? After ```malloc & memset```. So after changing pointer to arb-read, we have to malloc the ```state``` struct so that we can avoid free shit. As the update code for data and data_size is at last, no matter what shitfuckery we do using malloc and free, data and data_size can be predicted very easily.
+
+POLISH:
 And to get stack and vdso leak,
 ![TLS](../../assets/images/heapstack.png "tls")
 
