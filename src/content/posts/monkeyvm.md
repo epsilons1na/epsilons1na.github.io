@@ -917,6 +917,9 @@ TODO for future me: make it work in docker. maybe we can print using handle abor
 
 ![TLS](../../assets/images/asrlenabled.png "tls")
 
+### Updte the update which updated the update
+Author just pushed their solve script, and I think I can yoink the template for debugging in docker. why do I feel like the vdso i am using is not  the challenge's intended one but my pc's?
+
 
 ### Aftermath
 Honestly It was pretty cool challenge, I am pretty tired from getting ragebaited by this challenge, So I can't explain properly but my solve scripts has all the comments you need.
