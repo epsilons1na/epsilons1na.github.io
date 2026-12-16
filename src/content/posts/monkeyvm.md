@@ -636,7 +636,6 @@ payload+=mov(REG,0x2,IMM,IMM)
 payload+=mov(REG,0x3,IMM,0x20)
 payload+=brk(REG,0x1,REG,0x4)
 #okay we made it
-#fuck the author
 
 ```
 
