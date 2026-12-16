@@ -929,7 +929,7 @@ At one directory my solve script is working, and at another it is not. idk what'
 Okay my exploit is correct, I just need to delta the 0x20 bytes from the heap offset and it worked in docker. Author kinda bruteforced the ASLR, smort~
 Still I think there must be some other exploit, which I am excited to see!!
 
-![remote](../../assets/images/asrlenabled.png "remote")
+![remote](../../assets/images/remote.png "remote")
 The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/main/LAKE-CTF/MonkeyVM/monkeyvm/remote.py)
 
 
