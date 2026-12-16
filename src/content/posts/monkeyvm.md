@@ -925,6 +925,8 @@ TODO for future me: make it work in docker. maybe we can print using handle abor
 ### Updte the update which updated the update
 Author just pushed their solve script, and I think I can yoink the template for debugging in docker. why do I feel like the vdso i am using is not  the challenge's intended one but my pc's?
 
+At one directory my solve script is working, and at another it is not. idk what's going on?
+
 
 ### Aftermath
 Honestly It was pretty cool challenge, I am pretty tired from getting ragebaited by this challenge, So I can't explain properly but my solve scripts has all the comments you need.
