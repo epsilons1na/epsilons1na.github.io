@@ -926,6 +926,11 @@ TODO for future me: make it work in docker. maybe we can print using handle abor
 Author just pushed their solve script, and I think I can yoink the template for debugging in docker. why do I feel like the vdso i am using is not  the challenge's intended one but my pc's?
 
 At one directory my solve script is working, and at another it is not. idk what's going on? Okay somehow the heap layout diffed by 0x10 bytes. After fixing it works. But still doesn't work in docker. Lemme fix that real quick
+Okay my exploit is correct, I just need to decrease the 0x20 bytes from the heap offset and it worked in docker. Author kinda bruteforced the ASLR, smort~
+Still I think there must be some other exploit, which I am excited to see!!
+
+![remote](../../assets/images/asrlenabled.png "remote")
+
 
 
 ### Aftermath
