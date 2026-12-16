@@ -925,7 +925,7 @@ TODO for future me: make it work in docker. maybe we can print using handle abor
 ### Updte the update which updated the update
 Author just pushed their solve script, and I think I can yoink the template for debugging in docker. why do I feel like the vdso i am using is not  the challenge's intended one but my pc's?
 
-At one directory my solve script is working, and at another it is not. idk what's going on?
+At one directory my solve script is working, and at another it is not. idk what's going on? Okay somehow the heap layout diffed by 0x10 bytes. After fixing it works. But still doesn't work in docker. Lemme fix that real quick
 
 
 ### Aftermath
