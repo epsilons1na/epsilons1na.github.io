@@ -13,7 +13,7 @@ category: Interpreter
 
 Around last week of Novemeber, the semester just finished, along with that me too, but then again I am an EE major, so Idek how to feel at this moment. I took a little break, and then started working on CSAW_ESC challenges, and then travelled to IITKanpur for presentation. Overall it was decent experience, my college's team grabbed 2 out of 3 podiums, and my team's(```yuridaisuki```) efforts got recognized and we got same prizepool as 3rd place. But it was very tiring, all of this, travelling in this cold weather.
 
-Now after that I opened twitter for daily consumption of propaganda and ready to harass retarded-politicians and their goons, of my country (ofcourse from alt account), I saw some tweets.
+Now after that I opened twitter for daily consumption of propaganda and ready to ~~goon~~ shitpost,(ofcourse from alt account), I saw some tweets.
 
 First guy tweeted "We are very thrilled to get thrilled in LAKE CTF". Okay, maybe they qualified and went onsite for finals. Second guy below, a chad from habibi-land tweeted, "I never had this much thrill in solving ctf challenges, I was using pen-paper whole time" Okay Okay maybe they qualified too. Then third guy below, quoted the first guy and squirted his thrill all over my TL, and commented "I like this ```format```". Hmmm...
 
