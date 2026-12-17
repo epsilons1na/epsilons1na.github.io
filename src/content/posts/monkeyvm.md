@@ -916,17 +916,19 @@ Bro there is ```LSR``` instruction. Sources tell me stack leak is stable please 
 2 days later:
 
 Nah it's working fine. I hallucinated.
-But it's not working on localhost server. ugh what a pain, must be the stack leak. Now I need to setup the gdb in docker to push it ugh what a pain
-TODO for future me: make it work in docker. maybe we can print using handle abort to know which leaks are not base leaks(0x000 in the end), or but what if there's some diff offset for gadgets? Then I'd have to setup the docker, but for that i need to remove jail idk infra. Hmmmmmmmmm....
+~~But it's not working on localhost server. ugh what a pain, must be the stack leak. Now I need to setup the gdb in docker to push it ugh what a pain
+TODO for future me: make it work in docker. maybe we can print using handle abort to know which leaks are not base leaks(0x000 in the end), or but what if there's some diff offset for gadgets? Then I'd have to setup the docker, but for that i need to remove jail idk infra. Hmmmmmmmmm....~~
+
+WORKS NOW <3
 
 ![TLS](../../assets/images/asrlenabled.png "tls")
 
 ### Updte the update which updated the update
-Author just pushed their solve script, and I think I can yoink the template for debugging in docker. why do I feel like the vdso i am using is not  the challenge's intended one but my pc's?
+Author just pushed their solve script, and I think I can yoink the template for debugging in docker. ~~why do I feel like the vdso i am using is not  the challenge's intended one but my pc's?~~ It's heap
 
-At one directory my solve script is working, and at another it is not. idk what's going on? Okay somehow the heap layout diffed by 0x10 bytes. After fixing it works. But still doesn't work in docker. Lemme fix that real quick
+~~At one directory my solve script is working, and at another it is not. idk what's going on? Okay somehow the heap layout diffed by 0x10 bytes. After fixing it works. But still doesn't work in docker. Lemme fix that real quick~~
 Okay my exploit is correct, I just need to delta the 0x20 bytes from the heap offset and it worked in docker. Author kinda bruteforced the ASLR, smort~
-Still I think there must be some other exploit, which I am excited to see!!
+I think there must be some other exploit, which I am excited to see!!
 
 ![remote](../../assets/images/remote.png "remote")
 The attachment and script: [here](https://github.com/el-s1na/CTF-Scripts/blob/main/LAKE-CTF/MonkeyVM/monkeyvm/remote.py)
