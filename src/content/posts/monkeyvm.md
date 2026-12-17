@@ -341,7 +341,6 @@ void handle_sys(state_t *state, operand_t *a, operand_t *b) {
 After seeing this code, I sighed and looked at the fan above in my room, as the ~~day~~night had arrived, where  I no longer needed to rely on chatbots for hunting the bugs, or was it just an affirmative-cope of my shitty code writing skills, only me at that moment knew.
 Looking at the both ```memcpy```, it's pretty clear that there is an OOB. and the only problem left is how to trigger and exploit it?.
 After this breakthrought whoo lsgo;
-I looked at my hb beside me, my greenish-brown eyes lay hold on his brownish-black eyes, and then we hoo-- no nonothing like this happend. This is not SMUT.
 i lost concentration and slept.
 
 now the second interesting syscall is ```handle_abort```, so it should abort right ?
