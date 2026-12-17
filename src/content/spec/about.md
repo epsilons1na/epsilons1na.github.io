@@ -5,7 +5,7 @@ I am Divyam,19yo-pwner and pre-final year  @IITR EE.
 
 I mainly play CTFs with InfosecIITR.
 
-I enjoy reading novel and comic books,and sometimes I write blogs.
+And also enjoy reading novel and comic books,and sometimes I write blogs.
 
 
 Interests: Compiler, Hardware devices and security, Complex Analysis
