@@ -705,7 +705,7 @@ payload+=brk(REG,0x1,REG,0x4)
 ```
 
 
-As you can see in previous image, The 0x230 sized chunk did not have any fd pointer, so we really did not control any allocations, but then I allocated some chunk and repeated the process so that we get the 0x240 sized chunk with fd of 0x230 sized chunk in control. And after that we get 0x230 sized chunk free with on the top of free list so we get one heap chunk allocation under our control.
+As you can see in previous image, The 0x220 sized chunk did not have any fd pointer, so we really did not control any allocations, but then I allocated some chunk and repeated the process so that we get the 0x240 sized chunk with fd of 0x220 sized chunk in control. And after that we get 0x220 sized chunk free with on the top of free list so we get one heap chunk allocation under our control.
 
 
 ![TLS](../../assets/images/pic7.png "tls")
