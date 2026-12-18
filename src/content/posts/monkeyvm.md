@@ -792,7 +792,7 @@ payload+=mov(REG,0x76,IMM,0x231)
 ![TLS](../../assets/images/pic8.png "tls")
 
 so we have increased the data_size, and leaked the libc(elf).
-After this we need to get stack and vdso, but both are above struct, and we need to control the data pointer, but we can't directly allocate above state and then change the data pointer. The real problem comes here, ```free```. If we change the pointer of ```state->data``` to some pointer which points to vdso, we can get the ```leak```, but then we need to control the state->data again for rop chain. So we need one arb read and one arb write.
+After this we need to get stack and vdso, but both are above struct, and we need to control the data pointer, but we can't directly allocate above state and then change the data pointer. The real problem comes here, ```free```. If we change the pointer of ```state->data``` to some pointer which points to vdso, we can get the ```leak```, but then we need to control the state->data again for rop chain. So we need one arb read and one arb write. And if the state->data is not nulled it will call free, and if ```free``` doesn't see valide size above chunk, segfaults:(
 
 Now here comes beautiful ```handle_brk``` code, if the state->data is nulled, it will not free, and when it is nulled? After ```malloc & memset```. So after changing pointer to arb-read, we have to malloc the ```state``` struct so that we can avoid free shit. As the update code for data and data_size is at last, no matter what shitfuckery we do using malloc and free, data and data_size can be predicted very easily.
 
